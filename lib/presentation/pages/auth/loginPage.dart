@@ -1,15 +1,19 @@
 
 import 'package:flutter/material.dart';
+import '../../../config/theme/app_colors.dart';
+import '../widgets/custom_text_field.dart';
+import '../widgets/primary_button.dart';
 
-class CadastroPage extends StatefulWidget {
-  const CadastroPage({super.key});
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
 
   @override
-  State<CadastroPage> createState() => _CadastroPageState();
+  State<LoginPage> createState() => _LoginPageState();
 }
 
-class _CadastroPageState extends State<CadastroPage> {
+class _LoginPageState extends State<LoginPage> {
   bool _obscurePassword = true;
+  bool _rememberMe = false;
 
   @override
   Widget build(BuildContext context) {
@@ -28,23 +32,11 @@ class _CadastroPageState extends State<CadastroPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          icon: Icon(Icons.arrow_back, color: Color(0xFF6C2998)),
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                        ),
-                       
-                         
-                        
-                        SizedBox(width: 48), // espaço para equilibrar
-                      ],
-                    ),
-                    SizedBox(height: 16),
+                    // Topo com o nome Login centralizado
+                
+                    SizedBox(height: 32),
                     Text(
-                      'Crie sua conta',
+                      'Faça login',
                       style: TextStyle(
                         color: Color(0xFF6C2998),
                         fontSize: 24,
@@ -53,33 +45,14 @@ class _CadastroPageState extends State<CadastroPage> {
                     ),
                     SizedBox(height: 8),
                     Text(
-                      'Preencha os campos abaixo para se cadastrar.',
+                      'Olá! Bem-vindo',
                       style: TextStyle(
                         color: Colors.black54,
                         fontSize: 16,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
-                    SizedBox(height: 32),
-                    Text(
-                      'Nome',
-                      style: TextStyle(
-                        color: Color(0xFF6C2998),
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                      ),
-                    ),
-                    SizedBox(height: 8),
-                    TextField(
-                      decoration: InputDecoration(
-                        hintText: 'Digite seu nome',
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-                        filled: true,
-                        fillColor: Colors.white.withOpacity(0.9),
-                        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                      ),
-                    ),
-                    SizedBox(height: 20),
+                    SizedBox(height: 40),
                     Text(
                       'E-mail',
                       style: TextStyle(
@@ -92,14 +65,14 @@ class _CadastroPageState extends State<CadastroPage> {
                     TextField(
                       keyboardType: TextInputType.emailAddress,
                       decoration: InputDecoration(
-                        hintText: 'seu@email.com',
+                        hintText: 'teste@gmail.com',
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                         filled: true,
                         fillColor: Colors.white.withOpacity(0.9),
                         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                       ),
                     ),
-                    SizedBox(height: 20),
+                    SizedBox(height: 24),
                     Text(
                       'Senha',
                       style: TextStyle(
@@ -127,6 +100,34 @@ class _CadastroPageState extends State<CadastroPage> {
                         ),
                       ),
                     ),
+                    SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Checkbox(
+                          value: _rememberMe,
+                          onChanged: (value) {
+                            setState(() {
+                              _rememberMe = value ?? false;
+                            });
+                          },
+                          activeColor: Color(0xFF6C2998),
+                        ),
+                        Text('Lembre-me'),
+                        Spacer(),
+                        GestureDetector(
+                          onTap: () {
+                            // ação de esqueceu a senha
+                          },
+                          child: Text(
+                            'Esqueceu a senha?',
+                            style: TextStyle(
+                              color: Color(0xFF6C2998),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                     SizedBox(height: 32),
                     Center(
                       child: SizedBox(
@@ -134,7 +135,7 @@ class _CadastroPageState extends State<CadastroPage> {
                         height: 50,
                         child: ElevatedButton(
                           onPressed: () {
-                            // ação de cadastro
+                            Navigator.pushReplacementNamed(context, '/inicial');
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Color(0xFF6C2998),
@@ -143,12 +144,13 @@ class _CadastroPageState extends State<CadastroPage> {
                             ),
                           ),
                           child: Text(
-                            'Cadastrar',
+                            'Login',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 22,
                               fontWeight: FontWeight.w500,
                             ),
+                            
                           ),
                         ),
                       ),
@@ -157,13 +159,14 @@ class _CadastroPageState extends State<CadastroPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text('Já tem uma conta? '),
+                        Text('Não tem uma conta? '),
                         GestureDetector(
                           onTap: () {
-                            Navigator.pop(context);
+                            // ação de cadastro
+                            Navigator.pushNamed(context, '/cadastro');
                           },
                           child: Text(
-                            'Entrar',
+                            'Cadastre-se',
                             style: TextStyle(
                               color: Color(0xFF6C2998),
                               fontWeight: FontWeight.w600,
@@ -182,4 +185,3 @@ class _CadastroPageState extends State<CadastroPage> {
     );
   }
 }
-
