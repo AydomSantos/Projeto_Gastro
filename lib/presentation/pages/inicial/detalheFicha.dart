@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 
 class VisualizarFichaTecnica extends StatelessWidget {
-  const VisualizarFichaTecnica({super.key});
+  final Map<String, dynamic>? receita;
+  const VisualizarFichaTecnica({super.key, this.receita});
 
   @override
   Widget build(BuildContext context) {
+    // Se a receita for nula, usamos valores padrão (fallback)
+    final String titulo = receita?['titulo'] ?? 'Bolo de Chocolate Belga 70%';
+    final String imagem =
+        receita?['imagem'] ?? 'assets/imagens/arroz_branco.jpg.png';
+    final String categoria = receita?['subtitulo'] ?? 'Confeitaria Fina';
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -14,54 +21,50 @@ class VisualizarFichaTecnica extends StatelessWidget {
             children: [
               // Header com imagem
               Stack(
+                clipBehavior: Clip.none,
                 children: [
-                  // Fundo roxo
-                  Container(
-                    color: const Color(0xFF6C2998),
-                    height: 500, // Aumentado
-                  ),
-                  // Botão voltar
-                  Positioned(
-                    top: 5,
-                    left: 10,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.3),
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 2),
-                      ),
-                      child: IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Colors.white, size: 28),
-                        onPressed: () => Navigator.pop(context),
+                  ClipRRect(
+                    borderRadius: const BorderRadius.only(
+                      bottomLeft: Radius.circular(20),
+                      bottomRight: Radius.circular(20),
+                    ),
+                    child: Image.asset(
+                      imagem,
+                      height: 200,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        height: 200,
+                        color: Colors.grey[300],
+                        child: const Icon(
+                          Icons.image,
+                          size: 80,
+                          color: Colors.grey,
+                        ),
                       ),
                     ),
                   ),
-                  // Imagem da receita (MUITO MAIOR)
                   Positioned(
-                    top: 100, // Ajustado
-                    left: 0,
-                    right: 0,
+                    top: 8,
+                    left: 8,
                     child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 16),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: Image.asset(
-                          'imagens/arroz_branco.jpg.png',
-                          height: 450,
-                          width: double.infinity,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) => Container(
-                            height: 500,
-                            color: Colors.grey[300],
-                            child: const Icon(Icons.image, size: 80, color: Colors.grey),
-                          ),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.3),
+                        shape: BoxShape.circle,
+                      ),
+                      child: IconButton(
+                        icon: const Icon(
+                          Icons.arrow_back,
+                          color: Colors.white,
+                          size: 24,
                         ),
+                        onPressed: () => Navigator.pop(context),
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 470), // Ajustado para compensar a imagem maior
+              const SizedBox(height: 20),
 
               // Conteúdo principal
               Padding(
@@ -70,9 +73,9 @@ class VisualizarFichaTecnica extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Título
-                    const Text(
-                      'Bolo de Chocolate Belga 70%',
-                      style: TextStyle(
+                    Text(
+                      titulo,
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 22,
                       ),
@@ -82,13 +85,19 @@ class VisualizarFichaTecnica extends StatelessWidget {
                     // Categoria e Dificuldade
                     Row(
                       children: [
-                        const Text(
-                          'Confeitaria Fina',
-                          style: TextStyle(fontSize: 15, color: Colors.black87),
+                        Text(
+                          categoria,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            color: Colors.black87,
+                          ),
                         ),
                         const SizedBox(width: 16),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: const Color(0xFFF3E5F5),
                             borderRadius: BorderRadius.circular(12),
@@ -127,7 +136,7 @@ class VisualizarFichaTecnica extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
 
                     // Técnicas Aplicadas
                     const Text(
@@ -137,17 +146,17 @@ class VisualizarFichaTecnica extends StatelessWidget {
                         fontSize: 16,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 8),
                     Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
+                      spacing: 8,
+                      runSpacing: 8,
                       children: [
                         _TecnicaChip('Emulsificação'),
                         _TecnicaChip('Roux'),
                         _TecnicaChip('Bain-marie'),
                       ],
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
 
                     // Ficha Técnica - Ingredientes
                     const Text(
@@ -157,7 +166,7 @@ class VisualizarFichaTecnica extends StatelessWidget {
                         fontSize: 16,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 8),
                     Container(
                       decoration: BoxDecoration(
                         border: Border.all(color: const Color(0xFFE0E0E0)),
@@ -257,7 +266,7 @@ class VisualizarFichaTecnica extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
 
                     // Modo de Preparo
                     const Text(
@@ -285,7 +294,7 @@ class VisualizarFichaTecnica extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
 
                     // Armazenamento e Validade
                     const Text(
@@ -295,10 +304,10 @@ class VisualizarFichaTecnica extends StatelessWidget {
                         fontSize: 16,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 8),
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color: Colors.grey[50],
                         border: Border.all(color: const Color(0xFFE0E0E0)),
@@ -313,7 +322,7 @@ class VisualizarFichaTecnica extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
 
                     // Sugestões de Apresentação
                     const Text(
@@ -323,10 +332,10 @@ class VisualizarFichaTecnica extends StatelessWidget {
                         fontSize: 16,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 8),
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color: Colors.grey[50],
                         border: Border.all(color: const Color(0xFFE0E0E0)),
@@ -341,7 +350,7 @@ class VisualizarFichaTecnica extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 20),
 
                     // Botões de ação - APENAS EDITAR E EXCLUIR
                     Row(
@@ -349,7 +358,10 @@ class VisualizarFichaTecnica extends StatelessWidget {
                         Expanded(
                           child: OutlinedButton.icon(
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: Color(0xFF6C2998), width: 2),
+                              side: const BorderSide(
+                                color: Color(0xFF6C2998),
+                                width: 2,
+                              ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
                               ),
@@ -359,7 +371,10 @@ class VisualizarFichaTecnica extends StatelessWidget {
                               // TODO: Implementar edição
                               Navigator.pop(context);
                             },
-                            icon: const Icon(Icons.edit, color: Color(0xFF6C2998)),
+                            icon: const Icon(
+                              Icons.edit,
+                              color: Color(0xFF6C2998),
+                            ),
                             label: const Text(
                               'Editar',
                               style: TextStyle(
@@ -395,14 +410,20 @@ class VisualizarFichaTecnica extends StatelessWidget {
                                     ),
                                     ElevatedButton(
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: const Color(0xFFFF6B6B),
+                                        backgroundColor: const Color(
+                                          0xFFFF6B6B,
+                                        ),
                                       ),
                                       onPressed: () {
                                         Navigator.pop(context);
                                         Navigator.pop(context);
-                                        ScaffoldMessenger.of(context).showSnackBar(
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
                                           const SnackBar(
-                                            content: Text('Ficha técnica excluída com sucesso!'),
+                                            content: Text(
+                                              'Ficha técnica excluída com sucesso!',
+                                            ),
                                             backgroundColor: Color(0xFFFF6B6B),
                                           ),
                                         );
@@ -429,7 +450,7 @@ class VisualizarFichaTecnica extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
                   ],
                 ),
               ),
@@ -468,18 +489,12 @@ class _InfoCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             label,
-            style: const TextStyle(
-              fontSize: 13,
-              color: Colors.black54,
-            ),
+            style: const TextStyle(fontSize: 13, color: Colors.black54),
           ),
           const SizedBox(height: 4),
           Text(
             value,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 14,
-            ),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
             textAlign: TextAlign.center,
           ),
         ],
@@ -549,10 +564,7 @@ class _IngredienteItem extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   quantidade,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.grey[600],
-                  ),
+                  style: TextStyle(fontSize: 13, color: Colors.grey[600]),
                 ),
               ],
             ),
